@@ -1,0 +1,8 @@
+# Ảnh/file người dùng tải lên
+uploads/*
+!uploads/.htaccess
+
+# Hệ điều hành & log
+.DS_Store
+Thumbs.db
+*.log

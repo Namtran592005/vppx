@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="Minh họa văn phòng phẩm">
+  <defs>
+    <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcfce7"/>
+      <stop offset="1" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#079B48"/>
+      <stop offset="1" stop-color="#056B32"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <path d="M95 250c-32-92 42-176 145-187s206 41 216 145-42 185-155 196S127 342 95 250z" fill="url(#blob)"/>
+
+  <circle cx="430" cy="92" r="34" fill="#fef3c7"/>
+  <circle cx="82" cy="150" r="16" fill="#bbf7d0"/>
+  <circle cx="452" cy="318" r="12" fill="#fcd34d"/>
+  <path d="M70 300 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z" fill="#34d399" opacity=".8"/>
+  <path d="M440 180 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z" fill="#fbbf24" opacity=".8"/>
+
+  <g transform="rotate(-7 260 220)" filter="url(#soft)">
+    <rect x="150" y="78" width="242" height="300" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+    <rect x="150" y="78" width="38" height="300" rx="19" fill="url(#cover)"/>
+    <rect x="158" y="120" width="22" height="52" rx="6" fill="#f59e0b"/>
+    <rect x="158" y="196" width="22" height="52" rx="6" fill="#34d399"/>
+    <rect x="158" y="272" width="22" height="52" rx="6" fill="#fbbf24"/>
+
+    <rect x="212" y="122" width="140" height="12" rx="6" fill="#cbd5e1"/>
+    <rect x="212" y="150" width="110" height="10" rx="5" fill="#e2e8f0"/>
+    <rect x="212" y="176" width="130" height="10" rx="5" fill="#e2e8f0"/>
+    <rect x="212" y="202" width="84" height="10" rx="5" fill="#e2e8f0"/>
+
+    <rect x="212" y="244" width="150" height="82" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+    <path d="M226 300 l18 -26 16 18 12 -14 22 22z" fill="#34d399"/>
+    <circle cx="336" cy="266" r="9" fill="#fbbf24"/>
+
+    <rect x="345" y="64" width="24" height="72" rx="8" fill="#f59e0b"/>
+  </g>
+
+  <g transform="rotate(38 350 250)" filter="url(#soft)">
+    <rect x="336" y="120" width="28" height="176" rx="5" fill="#fbbf24"/>
+    <rect x="336" y="120" width="9" height="176" fill="#f59e0b"/>
+    <polygon points="336,296 364,296 350,336" fill="#fde68a"/>
+    <polygon points="343,321 357,321 350,336" fill="#334155"/>
+    <rect x="336" y="104" width="28" height="20" rx="8" fill="#fb7185"/>
+    <rect x="336" y="96" width="28" height="12" rx="6" fill="#e2e8f0"/>
+  </g>
+
+  <g transform="rotate(-16 160 372)" filter="url(#soft)">
+    <rect x="58" y="356" width="196" height="30" rx="9" fill="#fcd34d"/>
+    <g stroke="#b45309" stroke-width="2.5" stroke-linecap="round">
+      <path d="M84 362 v10"/><path d="M104 362 v14"/><path d="M124 362 v10"/>
+      <path d="M144 362 v14"/><path d="M164 362 v10"/><path d="M184 362 v14"/>
+      <path d="M204 362 v10"/><path d="M224 362 v14"/>
+    </g>
+  </g>
+
+  <g transform="translate(382 300) rotate(15)" filter="url(#soft)">
+    <path d="M0 26 v-10 a13 13 0 0 1 26 0 v36 a9 9 0 0 1 -18 0 v-30" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M8 22 a5 5 0 0 1 10 0 v30" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(88 260) rotate(-10)" filter="url(#soft)">
+    <rect x="0" y="0" width="64" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="0" y="0" width="64" height="22" rx="10" fill="#fb7185"/>
+    <rect x="10" y="34" width="44" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="10" y="48" width="34" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="10" y="62" width="40" height="6" rx="3" fill="#e2e8f0"/>
+  </g>
+</svg>
