@@ -4,6 +4,22 @@
 
 ---
 
+## Hình ảnh giao diện
+
+| Trang chủ | Danh sách sản phẩm |
+|:---:|:---:|
+| ![Trang chủ](docs/screenshots/home.png) | ![Danh sách sản phẩm](docs/screenshots/products.png) |
+
+| Chi tiết sản phẩm | Quản trị tổng quan |
+|:---:|:---:|
+| ![Chi tiết sản phẩm](docs/screenshots/product-detail.png) | ![Quản trị tổng quan](docs/screenshots/admin-dashboard.png) |
+
+| Quản lý tồn kho |
+|:---:|
+| ![Quản lý tồn kho](docs/screenshots/admin-inventory.png) |
+
+---
+
 ## 1. Công nghệ sử dụng
 
 | Thành phần | Công nghệ |
