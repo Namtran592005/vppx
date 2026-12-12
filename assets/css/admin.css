@@ -853,6 +853,7 @@ body.modal-open { overflow: hidden; }
 .admin-login-brand {
     display: flex;
     align-items: center;
+    justify-content: center;
     margin-bottom: 24px;
     color: var(--ink);
 }
@@ -870,11 +871,13 @@ body.modal-open { overflow: hidden; }
 .admin-login-card h1 {
     font-size: 22px;
     margin-bottom: 4px;
+    text-align: center;
 }
 
 .admin-login-card > p {
     font-size: 13.5px;
     margin-bottom: 18px;
+    text-align: center;
 }
 
 .admin-login-card form {

@@ -16,7 +16,7 @@ if (is_post()) {
             flash('success', (int) $found['status'] ? 'Đã khóa tài khoản khách hàng.' : 'Đã mở khóa tài khoản khách hàng.');
         }
     }
-    redirect('admin/customers.php');
+    redirect(return_url('admin/customers.php'));
 }
 
 $q = get_str('q');
@@ -45,6 +45,7 @@ $customers = db_rows("SELECT u.*,
     LIMIT {$perPage} OFFSET {$offset}", $params);
 
 $currentFilters = array_filter(['q' => $q ?: null]);
+$listUrl = $_SERVER['REQUEST_URI'] ?? (BASE_URL . '/admin/customers.php');
 
 require_once __DIR__ . '/includes/admin-header.php';
 ?>
@@ -88,6 +89,7 @@ require_once __DIR__ . '/includes/admin-header.php';
                                 <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/orders.php?q=<?= e(urlencode($customer['phone'] ?: $customer['email'])) ?>" title="Đơn hàng"><?= icon('package') ?></a>
                                 <form method="post" action="<?= BASE_URL ?>/admin/customers.php">
                                     <?= csrf_field() ?>
+                                    <input type="hidden" name="return" value="<?= e($listUrl) ?>">
                                     <input type="hidden" name="action" value="toggle">
                                     <input type="hidden" name="id" value="<?= (int) $customer['id'] ?>">
                                     <button class="btn <?= (int) $customer['status'] ? 'btn-soft-danger' : 'btn-soft-success' ?> btn-sm" type="submit" data-confirm="<?= (int) $customer['status'] ? 'Khóa' : 'Mở khóa' ?> tài khoản của <?= e($customer['name']) ?>?">

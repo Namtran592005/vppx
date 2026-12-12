@@ -21,7 +21,7 @@ if (is_post()) {
             flash('success', 'Đã xóa đánh giá.');
         }
     }
-    redirect('admin/reviews.php');
+    redirect(return_url('admin/reviews.php'));
 }
 
 $statusFilter = get_str('status');
@@ -58,6 +58,7 @@ foreach (db_rows('SELECT status, COUNT(*) AS total FROM reviews GROUP BY status'
 }
 
 $currentFilters = array_filter(['status' => $statusFilter ?: null]);
+$listUrl = $_SERVER['REQUEST_URI'] ?? (BASE_URL . '/admin/reviews.php');
 $badgeMap = ['pending' => 'badge-warning', 'approved' => 'badge-success', 'hidden' => 'badge-secondary'];
 $labelMap = ['pending' => 'Chờ duyệt', 'approved' => 'Đã duyệt', 'hidden' => 'Đã ẩn'];
 
@@ -101,18 +102,18 @@ require_once __DIR__ . '/includes/admin-header.php';
                             <div class="table-actions">
                                 <?php if ($review['status'] !== 'approved'): ?>
                                     <form method="post" action="<?= BASE_URL ?>/admin/reviews.php">
-                                        <?= csrf_field() ?><input type="hidden" name="action" value="approve"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
+                                        <?= csrf_field() ?><input type="hidden" name="return" value="<?= e($listUrl) ?>"><input type="hidden" name="action" value="approve"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
                                         <button class="btn btn-soft-success btn-sm" type="submit" title="Duyệt"><?= icon('check') ?></button>
                                     </form>
                                 <?php endif; ?>
                                 <?php if ($review['status'] !== 'hidden'): ?>
                                     <form method="post" action="<?= BASE_URL ?>/admin/reviews.php">
-                                        <?= csrf_field() ?><input type="hidden" name="action" value="hide"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
+                                        <?= csrf_field() ?><input type="hidden" name="return" value="<?= e($listUrl) ?>"><input type="hidden" name="action" value="hide"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
                                         <button class="btn btn-soft-warning btn-sm" type="submit" title="Ẩn"><?= icon('eye') ?></button>
                                     </form>
                                 <?php endif; ?>
                                 <form method="post" action="<?= BASE_URL ?>/admin/reviews.php">
-                                    <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
+                                    <?= csrf_field() ?><input type="hidden" name="return" value="<?= e($listUrl) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int) $review['id'] ?>">
                                     <button class="btn btn-soft-danger btn-sm" type="submit" title="Xóa" data-confirm="Xóa đánh giá này?"><?= icon('trash') ?></button>
                                 </form>
                             </div>

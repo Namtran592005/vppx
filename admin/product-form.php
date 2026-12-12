@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/admin-auth.php';
 
 $id = get_int('id');
+$returnUrl = return_url('admin/products.php');
 $editing = $id > 0;
 $product = [
     'id'                => 0,
@@ -23,7 +24,7 @@ if ($editing) {
     $found = db_row('SELECT * FROM products WHERE id = ?', [$id]);
     if (!$found) {
         flash('danger', 'Không tìm thấy sản phẩm.');
-        redirect('admin/products.php');
+        redirect($returnUrl);
     }
     $product = $found;
 }
@@ -175,7 +176,7 @@ if (is_post()) {
             }
 
             flash('success', $editing ? 'Đã cập nhật sản phẩm.' : 'Đã thêm sản phẩm mới.');
-            redirect('admin/products.php');
+            redirect($returnUrl);
         } catch (Throwable $e) {
             db()->rollback();
             $errors[] = 'Không thể lưu sản phẩm: ' . $e->getMessage();
@@ -206,6 +207,7 @@ require_once __DIR__ . '/includes/admin-header.php';
 
 <form class="admin-form" method="post" action="<?= BASE_URL ?>/admin/product-form.php<?= $editing ? '?id=' . $id : '' ?>" enctype="multipart/form-data">
     <?= csrf_field() ?>
+    <input type="hidden" name="return" value="<?= e($returnUrl) ?>">
     <div class="detail-grid">
         <div>
             <div class="panel">
@@ -315,7 +317,7 @@ require_once __DIR__ . '/includes/admin-header.php';
             <div class="panel">
                 <div class="panel-body">
                     <button class="btn btn-block" type="submit"><?= icon('check') ?> <?= $editing ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm' ?></button>
-                    <a class="btn btn-ghost btn-block mt-1" href="<?= BASE_URL ?>/admin/products.php">Hủy &amp; quay lại</a>
+                    <a class="btn btn-ghost btn-block mt-1" href="<?= e($returnUrl) ?>">Hủy &amp; quay lại</a>
                 </div>
             </div>
         </div>

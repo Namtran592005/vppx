@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/admin-auth.php';
 
 $id = get_int('id');
+$returnUrl = return_url('admin/orders.php');
 $order = find_order($id);
 if (!$order) {
     flash('danger', 'Không tìm thấy đơn hàng.');
@@ -101,7 +102,7 @@ require_once __DIR__ . '/includes/admin-header.php';
 ?>
 
 <div class="admin-toolbar">
-    <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/orders.php"><?= icon('chevron-left') ?> Danh sách đơn hàng</a>
+    <a class="btn btn-outline btn-sm" href="<?= e($returnUrl) ?>"><?= icon('chevron-left') ?> Danh sách đơn hàng</a>
     <div class="d-flex gap-1 flex-wrap">
         <a class="btn btn-sm" href="<?= BASE_URL ?>/invoice.php?id=<?= (int) $order['id'] ?>" target="_blank"><?= icon('printer') ?> In hóa đơn</a>
     </div>

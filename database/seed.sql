@@ -50,7 +50,6 @@ INSERT INTO products (id, category_id, brand_id, sku, name, slug, short_descript
 (2, 1, 1, 'TL-GEL-07', 'Bút gel Thiên Long Gel-07 (đen)', 'but-gel-thien-long-gel-07', 'Bút gel mực đen, nét 0,7mm đều và đậm.', 'Bút gel Thiên Long Gel-07 mực đen, nét 0,7mm cho nét chữ đều và đậm. Thân bút cầm êm, phù hợp ghi chép và ký hồ sơ.', 10000, NULL, 200, 120, 'assets/img/products/p2.svg', 1, 0, '2026-09-12 08:00:00'),
 (3, 1, 3, 'DL-BC-2B', 'Bút chì 2B Deli (hộp 12 cây)', 'but-chi-2b-deli-hop-12', 'Hộp 12 bút chì 2B ruột mềm, dễ tô, không gãy.', 'Hộp 12 cây bút chì 2B Deli, ruột chì mềm, dễ tô và không gãy khi gọt. Dùng cho vẽ, phác thảo và làm bài thi.', 36000, 32000, 90, 30, 'assets/img/products/p3.svg', 1, 0, '2026-09-14 08:00:00'),
 (4, 1, 3, 'DL-DQ-6', 'Bút dạ quang Deli 6 màu', 'but-da-quang-deli-6-mau', 'Bộ 6 bút dạ quang nhiều màu, mực sáng không lem.', 'Bộ 6 bút dạ quang Deli nhiều màu, mực tươi sáng và không lem. Giúp đánh dấu tài liệu, sách vở nhanh chóng.', 48000, NULL, 8, 18, 'assets/img/products/p4.svg', 1, 0, '2026-09-16 08:00:00'),
-(5, 2, 2, 'BN-VO-200', 'Vở kẻ ngang Bến Nghé 200 trang', 'vo-ke-ngang-ben-nghe-200-trang', 'Vở 200 trang giấy trắng mịn 70gsm, bìa cứng đẹp.', 'Vở kẻ ngang Bến Nghé 200 trang, giấy trắng mịn 70gsm, chống lóa tốt. Bìa cứng in họa tiết đẹp, gáy keo chắc chắn.', 12000, NULL, 300, 210, 'assets/img/products/p5.svg', 1, 1, '2026-09-18 08:00:00'),
 (6, 2, 7, 'AA-A4-70', 'Giấy A4 Double A 70gsm (500 tờ)', 'giay-a4-double-a-70gsm', 'Giấy A4 70gsm trắng sáng, 500 tờ, in sắc nét.', 'Giấy A4 Double A 70gsm định lượng 500 tờ, trắng sáng, phù hợp in laser và inkjet. Giấy dai, ít bụi, không bị kẹt máy.', 85000, 79000, 80, 96, 'assets/img/products/p6.svg', 1, 1, '2026-09-20 08:00:00'),
 (7, 2, 2, 'BN-SO-A5', 'Sổ tay da PU A5', 'so-tay-da-pu-a5', 'Sổ tay A5 bìa da PU 200 trang, có dây đánh dấu.', 'Sổ tay bìa da PU khổ A5, 200 trang giấy kem êm tay. Thiết kế sang trọng, có dây đánh dấu trang và ngăn đựng thẻ.', 65000, 59000, 55, 25, 'assets/img/products/p7.svg', 1, 0, '2026-09-22 08:00:00'),
 (8, 2, 3, 'DL-NOTE-5', 'Giấy note 5 màu 76x76mm', 'giay-note-5-mau', 'Tập giấy note 5 màu, keo dán nhẹ, tiện ghi chú.', 'Giấy note 5 màu 76x76mm, keo dán nhẹ, bóc dán tiện lợi. Dùng ghi chú nhanh và đánh dấu tài liệu.', 20000, NULL, 150, 60, 'assets/img/products/p8.svg', 1, 0, '2026-09-24 08:00:00'),
@@ -72,7 +71,6 @@ INSERT INTO products (id, category_id, brand_id, sku, name, slug, short_descript
 -- ---------------------------------------------------------
 INSERT INTO product_images (product_id, image, sort_order) VALUES
 (1, 'assets/img/products/p1b.svg', 1),
-(5, 'assets/img/products/p5b.svg', 1),
 (6, 'assets/img/products/p6b.svg', 1),
 (14, 'assets/img/products/p14b.svg', 1);
 
@@ -81,7 +79,6 @@ INSERT INTO product_images (product_id, image, sort_order) VALUES
 -- ---------------------------------------------------------
 INSERT INTO reviews (product_id, user_id, rating, comment, status, created_at) VALUES
 (1, 2, 5, 'Bút viết trơn, mực đều, đóng gói cẩn thận. Sẽ mua lại.', 'approved', '2026-11-22 09:30:00'),
-(5, 3, 4, 'Vở giấy dày đẹp, gáy chắc chắn. Giao hàng hơi chậm một chút nhưng ổn.', 'approved', '2026-12-02 15:10:00'),
 (14, 4, 5, 'Máy tính chính hãng, phím bấm êm, phù hợp cho sinh viên kỹ thuật.', 'approved', '2026-12-03 10:05:00'),
 (6, 2, 4, 'Giấy in trắng mịn, không bị kẹt máy. Mong shop giao nhanh hơn.', 'pending', '2026-12-09 16:20:00');
 
@@ -106,7 +103,7 @@ INSERT INTO orders (id, order_code, user_id, customer_name, customer_email, cust
 
 INSERT INTO order_items (order_id, product_id, product_name, price, qty, total) VALUES
 (1, 1, 'Bút bi Thiên Long TL-027 (hộp 20 cây)', 39000, 2, 78000),
-(1, 5, 'Vở kẻ ngang Bến Nghé 200 trang', 12000, 3, 36000),
+(1, NULL, 'Vở kẻ ngang Bến Nghé 200 trang', 12000, 3, 36000),
 (2, 14, 'Máy tính khoa học Casio FX-580VN X', 650000, 1, 650000),
 (2, 6, 'Giấy A4 Double A 70gsm (500 tờ)', 79000, 2, 158000),
 (3, 19, 'Kệ tài liệu 3 tầng để bàn', 320000, 1, 320000),

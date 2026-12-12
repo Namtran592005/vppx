@@ -43,6 +43,8 @@ $products = db_rows("SELECT p.*, c.name AS category_name, b.name AS brand_name
 
 $categories = db_rows('SELECT id, name FROM categories ORDER BY name');
 $currentFilters = array_filter(['q' => $q ?: null, 'category' => $categoryId ?: null, 'status' => $statusParam !== '' ? $statusParam : null]);
+$returnUrl = $_SERVER['REQUEST_URI'] ?? (BASE_URL . '/admin/products.php');
+$returnParam = urlencode($returnUrl);
 
 require_once __DIR__ . '/includes/admin-header.php';
 ?>
@@ -66,7 +68,7 @@ require_once __DIR__ . '/includes/admin-header.php';
             <a class="btn btn-ghost btn-sm" href="<?= BASE_URL ?>/admin/products.php">Xóa lọc</a>
         <?php endif; ?>
     </form>
-    <a class="btn" href="<?= BASE_URL ?>/admin/product-form.php"><?= icon('plus') ?> Thêm sản phẩm</a>
+    <a class="btn" href="<?= BASE_URL ?>/admin/product-form.php?return=<?= $returnParam ?>"><?= icon('plus') ?> Thêm sản phẩm</a>
 </div>
 
 <div class="panel">
@@ -115,9 +117,10 @@ require_once __DIR__ . '/includes/admin-header.php';
                         <td class="center"><?= (int) $product['status'] ? '<span class="badge badge-success">Đang bán</span>' : '<span class="badge badge-secondary">Ngừng bán</span>' ?></td>
                         <td>
                             <div class="table-actions">
-                                <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/product-form.php?id=<?= (int) $product['id'] ?>" title="Sửa"><?= icon('edit') ?></a>
+                                <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/product-form.php?id=<?= (int) $product['id'] ?>&return=<?= $returnParam ?>" title="Sửa"><?= icon('edit') ?></a>
                                 <form method="post" action="<?= BASE_URL ?>/admin/product-delete.php">
                                     <?= csrf_field() ?>
+                                    <input type="hidden" name="return" value="<?= e($returnUrl) ?>">
                                     <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
                                     <input type="hidden" name="mode" value="toggle">
                                     <button class="btn <?= (int) $product['status'] ? 'btn-soft-warning' : 'btn-soft-success' ?> btn-sm" type="submit" title="<?= (int) $product['status'] ? 'Ngừng bán' : 'Bán lại' ?>"><?= icon((int) $product['status'] ? 'x' : 'check') ?></button>
@@ -125,6 +128,7 @@ require_once __DIR__ . '/includes/admin-header.php';
                                 <?php if (is_admin()): ?>
                                     <form method="post" action="<?= BASE_URL ?>/admin/product-delete.php">
                                         <?= csrf_field() ?>
+                                        <input type="hidden" name="return" value="<?= e($returnUrl) ?>">
                                         <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
                                         <input type="hidden" name="mode" value="delete">
                                         <button class="btn btn-soft-danger btn-sm" type="submit" title="Xóa" data-confirm="Xóa sản phẩm “<?= e($product['name']) ?>”? Lịch sử đơn hàng cũ vẫn được giữ nguyên."><?= icon('trash') ?></button>

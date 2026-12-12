@@ -44,7 +44,7 @@ $isAllProducts = $currentScript === 'products.php' && $activeCategorySlug === ''
 </div>
 
 <header class="site-header">
-    <div class="container header-main">
+    <div class="container header-main" id="headerMain">
         <button class="menu-toggle" type="button" data-menu-toggle aria-label="Mở menu" aria-controls="mainNav" aria-expanded="false">
             <?= icon('menu') ?>
         </button>
@@ -86,6 +86,9 @@ $isAllProducts = $currentScript === 'products.php' && $activeCategorySlug === ''
                 <a class="nav-link<?= $activeCategorySlug === $cat['slug'] ? ' active' : '' ?>" href="<?= BASE_URL ?>/products.php?category=<?= e(urlencode($cat['slug'])) ?>"><?= e($cat['name']) ?></a>
             <?php endforeach; ?>
             <a class="nav-link<?= $isActive('contact.php') ?>" href="<?= BASE_URL ?>/contact.php">Liên hệ</a>
+            <button class="nav-collapse-btn" type="button" data-header-collapse aria-label="Thu gọn header" aria-expanded="true" aria-controls="headerMain">
+                <?= icon('chevron-up') ?>
+            </button>
         </div>
     </nav>
     <div class="nav-backdrop" data-menu-close></div>

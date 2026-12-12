@@ -556,6 +556,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* Xử lý khi xoay màn hình hoặc đổi breakpoint */
+    const mobileViewport = window.matchMedia('(max-width: 720px)');
+    let orientationResetTimer = null;
+    const resetMobilePanels = () => {
+        document.body.classList.add('orientation-reset');
+        closeMenu();
+        closeFilters();
+        headerMain?.classList.remove('search-open');
+        searchToggle?.setAttribute('aria-expanded', 'false');
+        window.clearTimeout(orientationResetTimer);
+        orientationResetTimer = window.setTimeout(() => {
+            document.body.classList.remove('orientation-reset');
+        }, 400);
+    };
+    if (mobileViewport.addEventListener) {
+        mobileViewport.addEventListener('change', resetMobilePanels);
+    } else {
+        mobileViewport.addListener(resetMobilePanels);
+    }
+    window.addEventListener('orientationchange', () => {
+        resetMobilePanels();
+        window.setTimeout(resetMobilePanels, 200);
+    });
+
+    /* Thu gọn header trên desktop */
+    const headerCollapseBtn = document.querySelector('[data-header-collapse]');
+    const desktopHeader = window.matchMedia('(min-width: 721px)');
+
+    const setHeaderCollapsed = (collapsed) => {
+        if (!desktopHeader.matches) {
+            collapsed = false;
+        }
+        document.body.classList.toggle('header-collapsed', collapsed);
+        headerCollapseBtn?.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        headerCollapseBtn?.setAttribute('aria-label', collapsed ? 'Mở header' : 'Thu gọn header');
+    };
+
+    headerCollapseBtn?.addEventListener('click', () => {
+        setHeaderCollapsed(!document.body.classList.contains('header-collapsed'));
+    });
+    const handleDesktopHeaderChange = () => setHeaderCollapsed(false);
+    if (desktopHeader.addEventListener) {
+        desktopHeader.addEventListener('change', handleDesktopHeaderChange);
+    } else {
+        desktopHeader.addListener(handleDesktopHeaderChange);
+    }
+
     /* Nút cuộn lên đầu trang */
     const scrollTopBtn = document.querySelector('[data-scroll-top]');
     if (scrollTopBtn) {

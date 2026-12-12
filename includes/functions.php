@@ -34,6 +34,25 @@ function safe_redirect_target(?string $target, string $fallback = ''): string
     return $target;
 }
 
+/**
+ * URL quay lại sau khi lưu/hủy, ưu tiên tham số "return" do trang danh sách gửi kèm.
+ */
+function return_url(string $fallback = ''): string
+{
+    $target = post_str('return');
+    if ($target === '') {
+        $target = get_str('return');
+    }
+    $target = safe_redirect_target($target, '');
+    if ($target === '') {
+        $target = $fallback;
+    }
+    if ($target !== '' && !str_starts_with($target, '/')) {
+        $target = BASE_URL . '/' . ltrim($target, '/');
+    }
+    return $target;
+}
+
 function is_post(): bool
 {
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';

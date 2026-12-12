@@ -39,6 +39,7 @@ foreach (db_rows('SELECT status, COUNT(*) AS total FROM orders GROUP BY status')
     $statusCounts[$row['status']] = (int) $row['total'];
 }
 $currentFilters = array_filter(['q' => $q ?: null, 'status' => $status ?: null]);
+$returnParam = urlencode($_SERVER['REQUEST_URI'] ?? (BASE_URL . '/admin/orders.php'));
 
 require_once __DIR__ . '/includes/admin-header.php';
 ?>
@@ -102,7 +103,7 @@ require_once __DIR__ . '/includes/admin-header.php';
                         <td class="nowrap"><?= format_date($order['created_at'], true) ?></td>
                         <td>
                             <div class="table-actions">
-                                <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/order-detail.php?id=<?= (int) $order['id'] ?>" title="Chi tiết"><?= icon('eye') ?></a>
+                                <a class="btn btn-outline btn-sm" href="<?= BASE_URL ?>/admin/order-detail.php?id=<?= (int) $order['id'] ?>&return=<?= $returnParam ?>" title="Chi tiết"><?= icon('eye') ?></a>
                                 <a class="btn btn-ghost btn-sm" href="<?= BASE_URL ?>/invoice.php?id=<?= (int) $order['id'] ?>" target="_blank" title="In hóa đơn"><?= icon('printer') ?></a>
                             </div>
                         </td>
